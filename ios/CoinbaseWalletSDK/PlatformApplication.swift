@@ -13,13 +13,13 @@ import UIKit
 import AppKit
 #endif
 
-protocol PlatformApplicationProtocol {
+public protocol PlatformApplicationProtocol {
     func canOpenURL(_ url: URL) -> Bool
     func open(_ url: URL, completionHandler: @escaping (Bool) -> Void)
 }
 
-enum PlatformApplication {
-    static let shared: PlatformApplicationProtocol = DefaultPlatformApplication()
+public enum PlatformApplication {
+    public static let shared: PlatformApplicationProtocol = DefaultPlatformApplication()
 }
 
 private struct DefaultPlatformApplication: PlatformApplicationProtocol {
