@@ -7,16 +7,15 @@
 
 import Foundation
 import CryptoKit
-import UIKit
 
 public final class CoinbaseWalletSDK {
     
     static public func isCoinbaseWalletInstalled() -> Bool {
-        return UIApplication.shared.canOpenURL(URL(string: "cbwallet://")!)
+        return PlatformApplication.shared.canOpenURL(URL(string: "cbwallet://")!)
     }
     
     static public func getCoinbaseWalletMWPVersion() -> String? {
-        if UIApplication.shared.canOpenURL(URL(string: "mwp+1.1://")!) {
+        if PlatformApplication.shared.canOpenURL(URL(string: "mwp+1.1://")!) {
             return "1.1"
         } else if isCoinbaseWalletInstalled() {
             return "1.0"
@@ -152,7 +151,7 @@ public final class CoinbaseWalletSDK {
             return
         }
         
-        UIApplication.shared.open(url) { result in
+        PlatformApplication.shared.open(url) { result in
             guard result == true else {
                 onResponse(.failure(Error.openUrlFailed))
                 return

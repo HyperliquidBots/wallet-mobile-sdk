@@ -8,6 +8,7 @@ Pod::Spec.new do |s|
   s.homepage              = 'https://github.com/MobileWalletProtocol/wallet-mobile-sdk'
   s.license               = { :type => 'Apache', :file => 'LICENSE' }
   s.ios.deployment_target = '13.0'
+  s.osx.deployment_target = '10.15'
   s.swift_version         = '5.0'
   
   SDK_PATH = 'ios/CoinbaseWalletSDK'
@@ -34,6 +35,7 @@ Pod::Spec.new do |s|
   
   s.test_spec 'Test' do |ts|
     ts.ios.deployment_target = '13.0'
+    ts.osx.deployment_target = '10.15'
     ts.source_files = "#{SDK_PATH}/Test/**/*.swift"
   end
   

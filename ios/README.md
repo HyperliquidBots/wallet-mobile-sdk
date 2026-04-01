@@ -2,7 +2,7 @@
 
 [![Cocoapods](https://img.shields.io/cocoapods/v/CoinbaseWalletSDK)](https://cocoapods.org/pods/CoinbaseWalletSDK)
 
-Coinbase Wallet Mobile SDK is an open source SDK which allows you to connect your native mobile applications to millions of Coinbase Wallet users.
+Coinbase Wallet Mobile SDK is an open source SDK which allows you to connect your native Apple applications to millions of Coinbase Wallet users.
 
 ## Install
 
@@ -63,7 +63,7 @@ CoinbaseWalletSDK.configure(
 )
 ```
 
-When your application receives a response from Coinbase Wallet via a Universal Link, this URL needs to be handed off to the SDK via the handleResponse function.
+When your application receives a response from Coinbase Wallet via a Universal Link, this URL needs to be handed off to the SDK via the `handleResponse` function.
 
 ```swift
 func application(_ app: UIApplication, open url: URL ...) -> Bool {
@@ -75,7 +75,9 @@ func application(_ app: UIApplication, open url: URL ...) -> Bool {
 }
 ```
 
-It’s recommended to place this configuration logic in the AppDelegate as shown in this [example](https://github.com/coinbase/wallet-mobile-sdk/blob/master/ios/example/SampleClient/AppDelegate.swift#L19).
+On macOS, pass the incoming callback URL from your app's URL or Universal Link handling entry point to the same `handleResponse(_:)` API.
+
+It’s recommended to place this configuration logic in your app startup path, such as `AppDelegate` on iOS, as shown in this [example](https://github.com/coinbase/wallet-mobile-sdk/blob/master/ios/example/SampleClient/AppDelegate.swift#L19).
 
 ### Establishing a connection
 
